@@ -188,3 +188,48 @@ body.theme-orvynel {
 @media (prefers-reduced-motion: no-preference) {
   a { transition: color 120ms ease; }
 }
+
+/* Milestay palette ("Dawn": warm paper ground, clay accent), light and dark. */
+body.theme-milestay {
+  --bg: #FAF7F2;
+  --surface: #FFFFFF;
+  --border: #E4DCD0;
+  --text: #1F1B16;
+  --text-secondary: #6B6054;
+  --accent: #B4552F;
+  --link: #9A4526;
+  --sky: #F1EBE1;
+}
+
+@media (prefers-color-scheme: dark) {
+  body.theme-milestay {
+    --bg: #141210;
+    --surface: #1E1B18;
+    --border: #332E2A;
+    --text: #F5F1EA;
+    --text-secondary: #A79C8E;
+    --accent: #E08A5F;
+    --link: #F0A882;
+    --sky: #262220;
+  }
+}
+
+/* A small sunrise mark drawn in CSS (no image request): a half sun on a horizon line. */
+.sunrise {
+  width: 1.5rem;
+  height: 0.75rem;
+  border-radius: 1.5rem 1.5rem 0 0;
+  background: var(--accent);
+  box-shadow: 0 0.2rem 0 -0.05rem var(--text-secondary);
+  flex: none;
+}
+
+/* Draft notice on pages that are not approved yet. */
+.notice {
+  background: var(--surface);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius);
+  padding: 0.9rem 1.1rem;
+  margin: 1rem 0 1.5rem;
+  font-size: 0.97rem;
+}

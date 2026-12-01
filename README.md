@@ -13,8 +13,11 @@ StudyGlow documents are **in effect since November 16, 2026** (approved by Baran
 practices or subscription terms change, update its pages in the same change, set a new "Last updated" date, and
 keep each statement matching the shipped app and its SDK configuration.
 
+Milestay pages (`milestay/`, including `find-support/`, the official helplines page the app links to) are
+**drafts pending the owner's approval** (`noindex` and a draft notice).
+
 Pages use `body.theme-orvynel` for the studio palette; app pages use the app's own palette (StudyGlow:
-Midnight Glow). Both follow the system light/dark appearance.
+Midnight Glow). Both follow the system light/dark appearance. Milestay uses `body.theme-milestay` (Dawn).
 
 ## Structure
 

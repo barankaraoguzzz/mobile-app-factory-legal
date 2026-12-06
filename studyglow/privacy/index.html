@@ -26,18 +26,20 @@
       This policy explains what information the StudyGlow iOS app (“StudyGlow”, “the app”) handles, where it goes
       and the choices you have. StudyGlow is published by Baran Karaoğuz, an individual developer based in
       Türkiye, under the studio brand Orvynel Labs (“we”, “us”). Orvynel Labs is a brand name, not a separate
-      company. We are responsible for the processing described in this policy.
+      company. Baran Karaoğuz is the data controller for the processing described in this policy and can be reached at
+      <a href="mailto:barankaraoguz.business@gmail.com">barankaraoguz.business@gmail.com</a>.
     </p>
 
     <h2 id="summary">Summary</h2>
     <ul>
       <li>StudyGlow has no accounts and no servers of our own. Your study sessions, subjects, goals and exams are
         stored only on your iPhone.</li>
-      <li>If you allow it, the app sends anonymous usage statistics to Google Analytics for Firebase and crash
-        reports to Firebase Crashlytics. You can turn this off at any time in <strong>Settings › Privacy › Share
+      <li>If you allow it, the app sends usage statistics to Google Analytics for Firebase and crash reports to
+        Firebase Crashlytics, linked only to random identifiers for this installation of the app. You can turn this off at any time in <strong>Settings › Privacy › Share
         Analytics &amp; Crash Reports</strong>. Your subjects, exam names and anything else you type are never
         included.</li>
-      <li>Subscriptions are sold by Apple and managed with RevenueCat. We never receive your payment details.</li>
+      <li>Subscriptions are sold by Apple and checked with RevenueCat using a randomly generated ID. We never receive
+        your payment details.</li>
       <li>StudyGlow does not track you across other companies’ apps or websites, does not use your device’s
         advertising identifier (IDFA), shows no ads and does not sell your personal information.</li>
     </ul>
@@ -67,31 +69,71 @@
     <p>
       We use Google Analytics for Firebase and Firebase Crashlytics, services of Google, to learn which features are
       used, where the app can improve and why it crashes. Both are used only while <strong>Share Analytics &amp;
-      Crash Reports</strong> is on. Before version 1.0.1 this setting was called Share Usage Analytics and covered
-      analytics only; the choice you made there carries over.
+      Crash Reports</strong> is on. StudyGlow does not include any advertising or attribution SDK.
     </p>
-    <h3>Your choice</h3>
+    <h3 id="choice">Your choice</h3>
     <ul>
-      <li>You can turn Share Analytics &amp; Crash Reports on or off at any time in Settings › Privacy. While it is
-        off, the app does not start Firebase, sends no analytics and no crash reports, and Google Analytics
-        collection, including automatic collection, is switched off.</li>
+      <li>You can turn Share Analytics &amp; Crash Reports on or off at any time in Settings › Privacy. Turning it
+        off does not affect your subscription or any feature of the app.</li>
       <li>On first launch the setting starts <strong>off</strong> if your device region is in the European Union,
         the European Economic Area, the United Kingdom, Switzerland or Türkiye, or cannot be determined, and
-        <strong>on</strong> elsewhere. Your choice is saved and applies from then on.</li>
-      <li>Turning it off does not affect your subscription or any feature of the app.</li>
+        <strong>on</strong> elsewhere. The device region is only a starting point; your choice is saved, applies
+        from then on and you can change it wherever you are.</li>
     </ul>
-    <h3>What is collected when it is on</h3>
-    <p>Events the app sends:</p>
+    <h3 id="earlier-setting">If you used StudyGlow before version 1.0.1</h3>
+    <p>
+      Before version 1.0.1 this setting was called <strong>Share Usage Analytics</strong> and covered analytics
+      only. When you first open version 1.0.1 or later:
+    </p>
     <ul>
-      <li>Onboarding completed, with the daily goal you chose.</li>
-      <li>Focus session started, paused, completed or ended early, with durations and minutes focused.</li>
-      <li>Exam created, with how many days away it is and its color category — never the exam name.</li>
-      <li>Study recap created, shared or saved, with the period, theme and whether an exam countdown is shown.</li>
-      <li>Premium screen viewed or closed, and subscription purchase or restore started, completed, cancelled,
-        pending or failed, with the product identifier, where the action started and, for failures, a technical
-        error description.</li>
+      <li>If Share Usage Analytics was <strong>off</strong>, Share Analytics &amp; Crash Reports is off.</li>
+      <li>If it was <strong>on</strong> and your device region is one where the setting starts on, it stays on and
+        now also covers crash reports. You can turn it off at any time.</li>
+      <li>If it was <strong>on</strong> and your device region is in the European Union, the European Economic Area,
+        the United Kingdom, Switzerland or Türkiye, or cannot be determined, it is turned <strong>off</strong>. The
+        app then sends no analytics and no crash reports until you turn Share Analytics &amp; Crash Reports on
+        yourself.</li>
     </ul>
-    <p>Information Google Analytics collects automatically:</p>
+    <h3 id="when">When data is sent</h3>
+    <ul>
+      <li><strong>Off when the app starts:</strong> the app does not start Firebase, so nothing is sent to Google
+        and Crashlytics records no crashes in that session. Google Analytics collection, including automatic
+        collection, is switched off.</li>
+      <li><strong>On when the app starts:</strong> Firebase starts first thing, so crashes during launch are caught.
+        Crash reports recorded on your iPhone in earlier sessions while the setting was on are sent.</li>
+      <li><strong>Turned off during a session:</strong> new analytics events and new error reports from the app stop
+        at once and Google Analytics collection is switched off. Firebase stays started until the app is closed, so if
+        the app crashes in that session Crashlytics may still record the crash on your iPhone; it is not sent while
+        the setting stays off and is deleted if you turn it on later (see the next point). An upload that had already
+        started before you turned the setting off may still complete.</li>
+      <li><strong>Turned on during a session that started with it off:</strong> Firebase starts, and any crash reports
+        left on your iPhone from earlier sessions are deleted, not sent, because they may date from a time the setting
+        was off. If that deletion may not have finished (for example because the app was closed right away), it is
+        repeated at the next launch instead of sending those reports.</li>
+    </ul>
+    <h3 id="events">Events the app sends when it is on</h3>
+    <ul>
+      <li>Onboarding completed, with the daily goal you chose and whether you started your first session right
+        away.</li>
+      <li>Focus session started, with its planned length; paused, with the minutes focused so far; completed, with
+        its planned length; ended early, with its planned length, the minutes focused and whether the time was
+        saved.</li>
+      <li>Exam created, with how many days away it is and its color — never the exam name.</li>
+      <li>Study recap created (the first time in a visit to the recap screen that a recap is made for a period), with
+        the period, theme and whether an exam countdown is shown.</li>
+      <li>Study recap share or save tapped, with the same details and whether you chose Share or Save. It is recorded
+        when you tap, whether or not sharing or saving then completes.</li>
+      <li>Premium screen viewed, with where it was opened, and closed, with whether Premium was unlocked.</li>
+      <li>Subscription purchase started, completed, cancelled, pending or failed, with the product identifier and
+        where the purchase started; a completed purchase also says whether Premium was unlocked, and a failure gives a
+        fixed error category (such as “network unavailable”), never an error message.</li>
+      <li>Restore purchases completed, with whether Premium is active, or failed, with a fixed error category.</li>
+    </ul>
+    <p>
+      Only these fixed names, numbers and categories are sent. Your subjects, exam names and anything else you type
+      are never included.
+    </p>
+    <h3 id="automatic">Information Google Analytics collects automatically</h3>
     <ul>
       <li>An app instance identifier assigned to this installation of the app.</li>
       <li>App activity such as first open, sessions, engagement time, screen views, app updates and operating
@@ -102,23 +144,37 @@
       <li>General location (country, region, city) estimated from your IP address. The app does not use your
         device’s Location Services.</li>
     </ul>
+    <h3 id="crash-reports">Crash reports</h3>
     <p>
-      We do not set a user ID, and we do not link analytics to your name, email or Apple Account. Because the app
-      does not use the advertising identifier, Google Analytics does not derive age, gender or interests, and
-      advertising personalization signals are turned off. We keep user-level and event-level data in Google
-      Analytics for 2 months; aggregated reports are not affected by that setting. Google’s privacy policy:
-      <a href="https://policies.google.com/privacy">policies.google.com/privacy</a>.
+      If the app crashes, Crashlytics records a report on your iPhone and it is sent as described above. The app also
+      reports some handled errors that should not happen, such as a failure to save an exam. A report contains
+      technical details only:
     </p>
-    <h3>Crash reports</h3>
+    <ul>
+      <li>the stack trace: where in the app’s code the problem happened;</li>
+      <li>for a handled error, a fixed operation label from the app (for example “exams.save”) and the error’s
+        domain and code — never its message or other content;</li>
+      <li>device model, operating system and app version, free memory and disk space, device orientation and whether
+        the app was in the foreground;</li>
+      <li>because the app also uses Google Analytics, a short list of the analytics events listed above that were
+        logged just before the crash.</li>
+    </ul>
+    <p>It never contains your study sessions, subjects, goals or exam names.</p>
+    <h3 id="identifiers">Identifiers and retention</h3>
     <p>
-      If the app crashes, or hits an unexpected error worth fixing, Firebase Crashlytics records a report on your
-      iPhone. It is sent at the next launch, and only if Share Analytics &amp; Crash Reports is on then; reports
-      recorded while the setting was off are deleted, not sent. A report contains technical details: where in the
-      app’s code the problem happened, a fixed description from the app, device model, operating system and app
-      version, free memory and disk space, device orientation, whether the app was in the foreground and a
-      Crashlytics installation identifier. It never contains your study sessions, subjects, goals or exam names.
-      We do not link crash reports to your name, email or Apple Account. Crashlytics keeps crash reports for 90
-      days.
+      Analytics and crash reports are linked to random identifiers created for this installation of the app: the
+      Google Analytics app instance identifier, the Firebase installation ID and the Crashlytics installation UUID.
+      They are pseudonymous: we do not set a user ID or user properties, and we do not link these identifiers, your
+      analytics or your crash reports to your name, email or Apple Account. Because the app does not use the
+      advertising identifier, Google Analytics does not derive age, gender or interests, and advertising
+      personalization signals are turned off.
+    </p>
+    <p>
+      We keep user-level and event-level data in Google Analytics for 2 months; aggregated reports are not affected
+      by that setting. Crashlytics keeps stack traces and the associated identifiers for 90 days and then starts
+      removing them from Google’s live and backup systems (<a href="https://firebase.google.com/support/privacy">Firebase
+      privacy and security</a>). Google’s privacy policy:
+      <a href="https://policies.google.com/privacy">policies.google.com/privacy</a>.
     </p>
 
     <h2 id="purchases">3. Subscriptions and payments</h2>
@@ -129,11 +185,12 @@
     </p>
     <p>
       We use RevenueCat, Inc. to validate purchases and keep your Premium status current. RevenueCat processes this
-      information on our behalf: your App Store transaction and receipt data (such as products, purchase and renewal
-      dates, prices and renewal or refund status), when the app last checked your subscription, technical
-      information such as device type and operating system, and an anonymous identifier generated by the app for
-      your installation. We do not give RevenueCat your name, email or Apple Account. Subscription processing does
-      not depend on your analytics and crash reports choice.
+      information on our behalf when the app starts, shows prices, checks your Premium status, or you buy or restore:
+      your App Store transaction and receipt data (such as products, purchase and renewal dates, prices and renewal
+      or refund status), technical information such as device type and operating system, and a random,
+      pseudonymous app user ID that the RevenueCat SDK creates for your installation, which links your purchase
+      records at RevenueCat. We do not give RevenueCat your name, email, Apple Account or any of your study data.
+      Subscription processing does not depend on your analytics and crash reports choice.
     </p>
 
     <h2 id="tracking">4. Tracking and advertising</h2>
@@ -171,73 +228,147 @@
       and diagnostics through App Store Connect. App Store sales reports we receive from Apple do not identify you.
     </p>
 
-    <h2 id="providers">8. Service providers</h2>
+    <h2 id="support-email">8. Emails you send us</h2>
+    <p>
+      If you email us, we receive your email address, your message and anything you choose to include, such as your
+      iPhone model, iOS and StudyGlow versions or an App Store order ID. We use them only to answer you, handle your
+      request and fix problems. Our inbox is provided by Google (Gmail). You don’t need to send your study data, and
+      we ask you not to.
+    </p>
+
+    <h2 id="providers">9. Service providers</h2>
     <div class="table-wrap">
       <table>
         <thead><tr><th scope="col">Provider</th><th scope="col">Purpose</th><th scope="col">When</th></tr></thead>
         <tbody>
           <tr><td>Apple</td><td>App distribution, payments, subscriptions and refunds</td><td>Always</td></tr>
-          <tr><td>RevenueCat, Inc.</td><td>Purchase validation and subscription status</td><td>Always</td></tr>
+          <tr><td>RevenueCat, Inc.</td><td>Purchase validation and subscription status</td><td>When the app starts,
+            shows prices, checks Premium status, or you buy or restore</td></tr>
           <tr><td>Google (Firebase: Google Analytics, Crashlytics)</td><td>Usage analytics and crash
             reports</td><td>Only while Share Analytics &amp; Crash Reports is on</td></tr>
+          <tr><td>Google (Gmail)</td><td>Our support email inbox</td><td>Only if you email us</td></tr>
         </tbody>
       </table>
     </div>
+    <p>
+      RevenueCat and Google (for Firebase) process this information on our behalf under their data processing terms.
+      Apple processes App Store purchases and refunds under its own privacy policy, and Gmail is provided under
+      Google’s privacy policy.
+    </p>
 
-    <h2 id="transfers">9. International processing</h2>
+    <h2 id="legal-bases">10. Why we may use your information (legal bases)</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">Purpose</th><th scope="col">Legal basis</th></tr></thead>
+        <tbody>
+          <tr><td>Usage analytics and crash reports (Firebase)</td><td>Where the setting starts off (European Union,
+            European Economic Area, United Kingdom, Switzerland, Türkiye or an unknown region), your consent, which you
+            give by turning Share Analytics &amp; Crash Reports on (GDPR art. 6(1)(a); explicit consent under KVKK art.
+            5(1)). Elsewhere, our legitimate interest in keeping the app stable and improving it (GDPR art. 6(1)(f)),
+            and you can object at any time by turning the setting off.</td></tr>
+          <tr><td>Selling and validating subscriptions, restoring purchases (Apple, RevenueCat)</td><td>Performing the
+            contract you enter when you subscribe (GDPR art. 6(1)(b); KVKK art. 5(2)(c)).</td></tr>
+          <tr><td>Answering your emails and requests</td><td>Our legitimate interest in answering you, or taking steps
+            you ask for under your subscription (GDPR art. 6(1)(b) and (f); KVKK art. 5(2)(c) and (f)), and meeting our
+            legal obligations when you exercise your rights (GDPR art. 6(1)(c); KVKK art. 5(2)(ç)).</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      Your study sessions, subjects, goals and exams stay on your iPhone; we do not receive or process them.
+    </p>
+
+    <h2 id="transfers">11. International transfers</h2>
     <p>
       We are based in Türkiye and our service providers operate internationally, so information they process may
       be transferred to and processed in the United States and other countries where they or their
-      sub-processors operate.
+      sub-processors operate. These transfers rely on the safeguards the providers publish:
+    </p>
+    <ul>
+      <li><strong>Google (Firebase):</strong> Google states that it complies with the EU-U.S. Data Privacy Framework,
+        its UK Extension and the Swiss-U.S. Data Privacy Framework, and Google’s data processing terms, such as the
+        Firebase data processing terms, provide Standard Contractual Clauses for transfers not covered by them
+        (<a href="https://firebase.google.com/support/privacy">Firebase privacy and security</a>,
+        <a href="https://firebase.google.com/terms/data-processing-terms">Firebase data processing terms</a>).</li>
+      <li><strong>RevenueCat:</strong> RevenueCat’s data processing addendum incorporates the EU Standard Contractual
+        Clauses, with the UK addendum and the Swiss amendments
+        (<a href="https://www.revenuecat.com/dpa/">RevenueCat DPA</a>).</li>
+      <li><strong>Apple:</strong> Apple handles App Store purchases under its own privacy policy, which describes the
+        safeguards it uses for international transfers
+        (<a href="https://www.apple.com/legal/privacy/">apple.com/legal/privacy</a>).</li>
+    </ul>
+    <p>
+      Firebase transfers happen only while Share Analytics &amp; Crash Reports is on. You can ask us by email for more
+      information about these safeguards, or for a copy of the relevant terms where they are available.
     </p>
 
-    <h2 id="retention">10. Keeping and deleting your information</h2>
+    <h2 id="retention">12. Keeping and deleting your information</h2>
     <ul>
       <li><strong>On your iPhone:</strong> kept until you delete it. You can edit or delete exams in the app.
         Deleting StudyGlow from your iPhone removes all of its data from the device; copies in existing device
         backups remain until those backups are replaced or deleted.</li>
       <li><strong>Analytics and crash reports:</strong> user-level and event-level data is kept for 2 months in
-        Google Analytics, crash reports for 90 days in Crashlytics. Turning Share Analytics &amp; Crash Reports off
-        stops further collection.</li>
-      <li><strong>Subscription records:</strong> kept by RevenueCat on our behalf while needed to provide your
-        subscription. Apple keeps its own purchase records under Apple’s policies.</li>
+        Google Analytics; Crashlytics starts removing crash reports and their identifiers after 90 days. Turning
+        Share Analytics &amp; Crash Reports off stops further collection, as described in section 2, but does not
+        delete data already sent; that data is removed when its retention period ends.</li>
+      <li><strong>Subscription records:</strong> kept by RevenueCat on our behalf for as long as we use RevenueCat
+        to provide StudyGlow, so that your Premium status, renewals, refunds and restores work. You can ask us to
+        delete them earlier. Apple keeps its own purchase records under Apple’s policies.</li>
+      <li><strong>Support emails:</strong> kept only as long as needed to answer you and handle follow-up questions,
+        and deleted sooner if you ask.</li>
     </ul>
 
-    <h2 id="rights">11. Your rights</h2>
+    <h2 id="rights">13. Your rights</h2>
     <p>
-      Depending on where you live, you may have the right to access, correct or delete your personal information,
-      to object to or restrict its processing, to withdraw consent, and to complain to your local data protection
-      authority. You can withdraw consent to analytics and crash reports at any time with the Share Analytics &amp; Crash
-      Reports setting.
+      Depending on where you live, you have rights over your personal information. Under the GDPR and UK GDPR these
+      include the right to access it, to correct it, to have it deleted, to restrict or object to its processing, to
+      receive information you gave us in a portable format (data portability), to withdraw consent at any time
+      without affecting earlier processing, and to complain to your local data protection authority.
     </p>
     <p>
-      To make a request, email <a href="mailto:barankaraoguz.business@gmail.com">barankaraoguz.business@gmail.com</a>.
-      Because StudyGlow has no accounts, please include your App Store order ID for subscription requests. We may
-      be unable to find analytics data or crash reports, as they are not linked to your identity.
+      Under Türkiye’s Personal Data Protection Law (KVKK) article 11 you may ask us whether your personal data is
+      processed and for information about it; learn the purpose of processing and whether it is used for that
+      purpose; know the third parties in Türkiye or abroad to whom it is transferred; ask for it to be corrected if
+      incomplete or inaccurate, or deleted or destroyed under article 7, and for those third parties to be told; object
+      to a result against you that arises solely from automated analysis; and claim compensation for damage caused by
+      unlawful processing. You can also complain to the Personal Data Protection Board (Kişisel Verileri Koruma
+      Kurulu).
+    </p>
+    <p>
+      You can withdraw consent to analytics and crash reports at any time with the Share Analytics &amp; Crash Reports
+      setting. For any other request, including deletion, email
+      <a href="mailto:barankaraoguz.business@gmail.com">barankaraoguz.business@gmail.com</a> from any address. We
+      answer within 30 days. Because StudyGlow has no accounts, please include your App Store order ID (from your
+      Apple receipt email or <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>) for
+      subscription requests; we use it only to find your records at RevenueCat and ask RevenueCat to delete them.
+      Deleting those records does not cancel your subscription, which you manage in your Apple Account, and a later
+      restore creates a new record. Analytics data and crash reports are not linked to your identity, so we usually
+      cannot find or delete them on request; they are removed when their retention period ends (section 12). Emails
+      you sent us are deleted on request.
     </p>
 
-    <h2 id="children">12. Children</h2>
+    <h2 id="children">14. Children</h2>
     <p>
       StudyGlow is made for students, mainly young adults. It is not intended for children under 13, or under the
       minimum age required in your country, and we do not knowingly collect personal information from them. If you
       believe a child has provided personal information through the app, contact us and we will address it.
     </p>
 
-    <h2 id="security">13. Security</h2>
+    <h2 id="security">15. Security</h2>
     <p>
       Your study data stays on your device, protected by iOS. Our service providers transmit data over encrypted
       connections. No method of storage or transmission is completely secure.
     </p>
 
-    <h2 id="changes">14. Changes to this policy</h2>
+    <h2 id="changes">16. Changes to this policy</h2>
     <p>
       If we change this policy, we will update the “Last updated” date above and, for significant changes, give
       notice in the app or on this page before they take effect.
     </p>
 
-    <h2 id="contact">15. Contact</h2>
+    <h2 id="contact">17. Contact</h2>
     <p>
-      Baran Karaoğuz (Orvynel Labs), Türkiye<br>
+      Data controller: Baran Karaoğuz (Orvynel Labs), Türkiye<br>
       <a href="mailto:barankaraoguz.business@gmail.com">barankaraoguz.business@gmail.com</a>
     </p>
   </main>

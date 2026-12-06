@@ -13,11 +13,15 @@ StudyGlow documents are **in effect since November 16, 2026** (approved by Baran
 practices or subscription terms change, update its pages in the same change, set a new "Last updated" date, and
 keep each statement matching the shipped app and its SDK configuration.
 
+Dusklet documents are **in effect since December 7, 2026**, in English under `dusklet/` and in Turkish under
+`dusklet/tr/`. Dusklet 1.0 has no analytics or crash reporting; its pages must change before any such SDK ships.
+
 Milestay pages (`milestay/`, including `find-support/`, the official helplines page the app links to) are
 **drafts pending the owner's approval** (`noindex` and a draft notice).
 
 Pages use `body.theme-orvynel` for the studio palette; app pages use the app's own palette (StudyGlow:
-Midnight Glow). Both follow the system light/dark appearance. Milestay uses `body.theme-milestay` (Dawn).
+Midnight Glow). Both follow the system light/dark appearance. Milestay uses `body.theme-milestay` (Dawn), Dusklet
+`body.theme-dusklet` (amber on dusk violet).
 
 ## Structure
 

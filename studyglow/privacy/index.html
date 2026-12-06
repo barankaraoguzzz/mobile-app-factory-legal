@@ -34,7 +34,7 @@
     <ul>
       <li>StudyGlow has no accounts and no servers of our own. Your study sessions, subjects, goals and exams are
         stored only on your iPhone.</li>
-      <li>If you allow it, the app sends usage statistics to Google Analytics for Firebase and crash reports to
+      <li>While <strong>Share Analytics &amp; Crash Reports</strong> is on, the app sends usage statistics to Google Analytics for Firebase and crash reports to
         Firebase Crashlytics, linked only to random identifiers for this installation of the app. You can turn this off at any time in <strong>Settings › Privacy › Share
         Analytics &amp; Crash Reports</strong>. Your subjects, exam names and anything else you type are never
         included.</li>
@@ -116,18 +116,20 @@
       <li>Onboarding completed, with the daily goal you chose and whether you started your first session right
         away.</li>
       <li>Focus session started, with its planned length; paused, with the minutes focused so far; completed, with
-        its planned length; ended early, with its planned length, the minutes focused and whether the time was
-        saved.</li>
+        its planned length; ended early, with its planned length, the minutes focused and whether it was long
+        enough to be saved.</li>
       <li>Exam created, with how many days away it is and its color — never the exam name.</li>
       <li>Study recap created (the first time in a visit to the recap screen that a recap is made for a period), with
         the period, theme and whether an exam countdown is shown.</li>
       <li>Study recap share or save tapped, with the same details and whether you chose Share or Save. It is recorded
         when you tap, whether or not sharing or saving then completes.</li>
-      <li>Premium screen viewed, with where it was opened, and closed, with whether Premium was unlocked.</li>
+      <li>Premium screen viewed, with where it was opened, and closed, with where it was opened and whether Premium
+        was unlocked.</li>
       <li>Subscription purchase started, completed, cancelled, pending or failed, with the product identifier and
         where the purchase started; a completed purchase also says whether Premium was unlocked, and a failure gives a
         fixed error category (such as “network unavailable”), never an error message.</li>
-      <li>Restore purchases completed, with whether Premium is active, or failed, with a fixed error category.</li>
+      <li>Restore purchases completed, with where it started and whether Premium is active, or failed, with where it
+        started and a fixed error category.</li>
     </ul>
     <p>
       Only these fixed names, numbers and categories are sent. Your subjects, exam names and anything else you type
@@ -156,8 +158,8 @@
         domain and code — never its message or other content;</li>
       <li>device model, operating system and app version, free memory and disk space, device orientation and whether
         the app was in the foreground;</li>
-      <li>because the app also uses Google Analytics, a short list of the analytics events listed above that were
-        logged just before the crash.</li>
+      <li>because the app also uses Google Analytics, a short log of the analytics events listed above, with their
+        parameters, and of automatic screen views logged just before the crash.</li>
     </ul>
     <p>It never contains your study sessions, subjects, goals or exam names.</p>
     <h3 id="identifiers">Identifiers and retention</h3>
@@ -245,13 +247,15 @@
           <tr><td>RevenueCat, Inc.</td><td>Purchase validation and subscription status</td><td>When the app starts,
             shows prices, checks Premium status, or you buy or restore</td></tr>
           <tr><td>Google (Firebase: Google Analytics, Crashlytics)</td><td>Usage analytics and crash
-            reports</td><td>Only while Share Analytics &amp; Crash Reports is on</td></tr>
+            reports</td><td>Only while Share Analytics &amp; Crash Reports is on (an upload already under way when you turn
+            it off may still complete; see section 2)</td></tr>
           <tr><td>Google (Gmail)</td><td>Our support email inbox</td><td>Only if you email us</td></tr>
         </tbody>
       </table>
     </div>
     <p>
-      RevenueCat and Google (for Firebase) process this information on our behalf under their data processing terms.
+      RevenueCat and Google (for Firebase) process this information on our behalf under their data processing terms,
+      which require them to protect it and use it only to provide their service to us, consistent with this policy.
       Apple processes App Store purchases and refunds under its own privacy policy, and Gmail is provided under
       Google’s privacy policy.
     </p>
@@ -293,12 +297,15 @@
       <li><strong>RevenueCat:</strong> RevenueCat’s data processing addendum incorporates the EU Standard Contractual
         Clauses, with the UK addendum and the Swiss amendments
         (<a href="https://www.revenuecat.com/dpa/">RevenueCat DPA</a>).</li>
+      <li><strong>Google (Gmail):</strong> support emails are handled under Google’s privacy policy; Google LLC states
+        that it participates in the EU-U.S. Data Privacy Framework.</li>
       <li><strong>Apple:</strong> Apple handles App Store purchases under its own privacy policy, which describes the
         safeguards it uses for international transfers
         (<a href="https://www.apple.com/legal/privacy/">apple.com/legal/privacy</a>).</li>
     </ul>
     <p>
-      Firebase transfers happen only while Share Analytics &amp; Crash Reports is on. You can ask us by email for more
+      Firebase transfers happen only while Share Analytics &amp; Crash Reports is on, apart from an upload already
+      under way when you turn it off (section 2). You can ask us by email for more
       information about these safeguards, or for a copy of the relevant terms where they are available.
     </p>
 
@@ -310,7 +317,8 @@
       <li><strong>Analytics and crash reports:</strong> user-level and event-level data is kept for 2 months in
         Google Analytics; Crashlytics starts removing crash reports and their identifiers after 90 days. Turning
         Share Analytics &amp; Crash Reports off stops further collection, as described in section 2, but does not
-        delete data already sent; that data is removed when its retention period ends.</li>
+        delete data already sent: Google Analytics keeps it for 2 months, and Crashlytics starts removing it after 90
+        days.</li>
       <li><strong>Subscription records:</strong> kept by RevenueCat on our behalf for as long as we use RevenueCat
         to provide StudyGlow, so that your Premium status, renewals, refunds and restores work. You can ask us to
         delete them earlier. Apple keeps its own purchase records under Apple’s policies.</li>
@@ -340,10 +348,11 @@
       <a href="mailto:barankaraoguz.business@gmail.com">barankaraoguz.business@gmail.com</a> from any address. We
       answer within 30 days. Because StudyGlow has no accounts, please include your App Store order ID (from your
       Apple receipt email or <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>) for
-      subscription requests; we use it only to find your records at RevenueCat and ask RevenueCat to delete them.
-      Deleting those records does not cancel your subscription, which you manage in your Apple Account, and a later
-      restore creates a new record. Analytics data and crash reports are not linked to your identity, so we usually
-      cannot find or delete them on request; they are removed when their retention period ends (section 12). Emails
+      subscription requests; we use it only to look up your records at RevenueCat and, if we find them, ask RevenueCat to delete
+      them.
+      Deleting those records does not cancel your subscription, which you manage in your Apple Account, and restoring
+      purchases later may create or relink purchase records at RevenueCat. Analytics data and crash reports are not linked to your identity, so we usually
+      cannot find or delete them on request; they expire as described in section 12. Emails
       you sent us are deleted on request.
     </p>
 

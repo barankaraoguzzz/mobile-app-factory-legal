@@ -18,23 +18,26 @@
     <h1>Privacy Policy</h1>
     <p class="meta">
       <span>Effective date: December 2, 2026</span>
-      <span>Last updated: December 4, 2026</span>
+      <span>Last updated: December 6, 2026</span>
     </p>
 
     <p>
       This policy explains what information the Milestay iOS app (“Milestay”, “the app”) handles, where it goes and
       the choices you have. Milestay is published by Baran Karaoğuz, an individual developer based in Türkiye, under
-      the studio brand Orvynel Labs (“we”, “us”). Orvynel Labs is a brand name, not a separate company. We are
-      responsible for the processing described in this policy.
+      the studio brand Orvynel Labs (“we”, “us”). Orvynel Labs is a brand name, not a separate company. Baran
+      Karaoğuz is the data controller for the processing described in this policy and can be reached at
+      <a href="mailto:barankaraoguz.business@gmail.com">barankaraoguz.business@gmail.com</a>.
     </p>
 
     <h2 id="summary">Summary</h2>
     <ul>
       <li>Milestay has no accounts and no servers of our own. Your habits, quit dates, cravings, slips, notes, goals,
         pledges and check-ins are stored only on your iPhone. We cannot see them.</li>
-      <li>If you allow it, the app sends anonymous usage statistics to Google Analytics for Firebase and crash
-        reports to Firebase Crashlytics. You can turn this off at any time in <strong>Settings › Privacy › Share
-        Analytics &amp; Crash Reports</strong>. Your habits, labels, reasons, notes, triggers, moods, amounts, quit
+      <li>While <strong>Share Analytics &amp; Crash Reports</strong> is on, the app sends usage statistics to Google
+        Analytics for Firebase and crash reports to Firebase Crashlytics, linked only to random identifiers for this
+        installation of the app. The setting starts off in the European Union, the European Economic Area, the United
+        Kingdom, Switzerland, Türkiye or an unknown region, and on elsewhere. You can change it at any time in
+        <strong>Settings › Privacy</strong>. Your habits, labels, reasons, notes, triggers, moods, amounts, quit
         dates and anything else you type are never included.</li>
       <li>Purchases are made through Apple and checked with RevenueCat using a randomly generated ID. We never
         receive your payment details.</li>
@@ -81,14 +84,30 @@
     </p>
     <h3>Your choice</h3>
     <ul>
-      <li>You can turn Share Analytics &amp; Crash Reports on or off at any time in Settings › Privacy. While it is
-        off, the app does not start Firebase, sends no analytics and no crash reports, and Google Analytics
-        collection, including automatic collection, is switched off.</li>
+      <li>You can turn Share Analytics &amp; Crash Reports on or off at any time in Settings › Privacy.</li>
       <li>On first launch the setting starts <strong>off</strong> if your device region is in the European Union,
         the European Economic Area, the United Kingdom, Switzerland or Türkiye, or cannot be determined, and
-        <strong>on</strong> elsewhere. Your choice is saved and applies from then on.</li>
+        <strong>on</strong> elsewhere. The device region is only a starting point; your choice is saved, applies
+        from then on and you can change it wherever you are.</li>
       <li>Turning it off does not affect Milestay Pro or any feature of the app. Delete all data does not change
         this choice.</li>
+    </ul>
+    <h3 id="when">When data is sent</h3>
+    <ul>
+      <li><strong>Off when the app starts:</strong> the app does not start Firebase, so nothing is sent to Google
+        and Crashlytics records no crashes in that session. Google Analytics collection, including automatic
+        collection, is switched off.</li>
+      <li><strong>On when the app starts:</strong> Firebase starts first thing, so crashes during launch are caught.
+        Crash reports recorded on your iPhone in earlier sessions while the setting was on are sent.</li>
+      <li><strong>Turned off during a session:</strong> new analytics events and new error reports from the app stop
+        at once and Google Analytics collection is switched off. Firebase stays started until the app is closed, so if
+        the app crashes in that session Crashlytics may still record the crash on your iPhone; it is not sent while
+        the setting stays off and is deleted if you turn it on later (see the next point). An upload that had already
+        started before you turned the setting off may still complete.</li>
+      <li><strong>Turned on during a session that started with it off:</strong> Firebase starts, and any crash reports
+        left on your iPhone from earlier sessions are deleted, not sent, because they may date from a time the setting
+        was off. If that deletion may not have finished (for example because the app was closed right away), it is
+        repeated at the next launch instead of sending those reports.</li>
     </ul>
     <h3>What is never sent</h3>
     <p>
@@ -108,8 +127,12 @@
       <li>Craving SOS started, with whether it is the full or basic version, and finished, with how it ended (an
         answer, a quick log, or closed; never which answer).</li>
       <li>Data exported or imported, with the format or import mode.</li>
-      <li>Milestay Pro screen viewed or closed, and purchase or restore started, completed, cancelled, pending or
-        failed, with the product identifier, where the action started and, for failures, a fixed error category.</li>
+      <li>Milestay Pro screen viewed, with where it was opened, or closed, with where it was opened and whether Pro
+        was unlocked. Purchase
+        started, completed, cancelled, pending or failed, with the product identifier and where the action started; a
+        completed purchase also says whether Pro was unlocked, and a failure gives a fixed error category. Restore
+        completed, with where it started and whether Pro is active, or failed, with where it started and a fixed error
+        category.</li>
     </ul>
     <h3>Information Google Analytics collects automatically</h3>
     <ul>
@@ -122,21 +145,36 @@
       <li>General location (country, region, city) estimated from your IP address. The app does not use your
         device’s Location Services.</li>
     </ul>
-    <h3>Crash reports</h3>
+    <h3 id="crash-reports">Crash reports</h3>
     <p>
-      If the app crashes, or hits an unexpected error worth fixing, Firebase Crashlytics records a report on your
-      iPhone. It is sent at the next launch, and only if Share Analytics &amp; Crash Reports is on then; reports
-      recorded while the setting was off are deleted, not sent. A report contains technical details: where in the
-      app’s code the problem happened, a fixed description from the app, device model, operating system and app
-      version, free memory and disk space, device orientation, whether the app was in the foreground and a
-      Crashlytics installation identifier. It never contains your habit data.
+      If the app crashes, Crashlytics records a report on your iPhone and it is sent as described above. The app also
+      reports some handled errors that should not happen, such as a failure to save a journal entry. A report contains
+      technical details only:
+    </p>
+    <ul>
+      <li>the stack trace: where in the app’s code the problem happened;</li>
+      <li>for a handled error, a fixed operation label from the app (for example “journal.save”) and the error’s
+        domain and code — never its message or other content;</li>
+      <li>device model, operating system and app version, free memory and disk space, device orientation and whether
+        the app was in the foreground;</li>
+      <li>because the app also uses Google Analytics, a short log of the analytics events listed above, with their
+        parameters, logged just before the crash.</li>
+    </ul>
+    <p>It never contains your habit data.</p>
+    <h3 id="identifiers">Identifiers and retention</h3>
+    <p>
+      Analytics and crash reports are linked to random identifiers created for this installation of the app: the
+      Google Analytics app instance identifier, the Firebase installation ID and the Crashlytics installation UUID.
+      They are pseudonymous: we do not set a user ID or user properties, and we do not link these identifiers, your
+      analytics or your crash reports to your name, email or Apple Account. Because the app does not use the
+      advertising identifier, Google Analytics does not derive age, gender or interests, and advertising
+      personalization signals are turned off.
     </p>
     <p>
-      We do not set a user ID or user properties, and we do not link analytics or crash reports to your name, email
-      or Apple Account. Because the app does not use the advertising identifier, Google Analytics does not derive
-      age, gender or interests, and advertising personalization signals are turned off. We keep user-level and
-      event-level data in Google Analytics for 2 months; aggregated reports are not affected by that setting.
-      Crashlytics keeps crash reports for 90 days. Google’s privacy policy:
+      We keep user-level and event-level data in Google Analytics for 2 months; aggregated reports are not affected
+      by that setting. Crashlytics keeps stack traces and the associated identifiers for 90 days and then starts
+      removing them from Google’s live and backup systems (<a href="https://firebase.google.com/support/privacy">Firebase
+      privacy and security</a>). Google’s privacy policy:
       <a href="https://policies.google.com/privacy">policies.google.com/privacy</a>.
     </p>
 
@@ -237,86 +275,155 @@
         <thead><tr><th scope="col">Provider</th><th scope="col">Purpose</th><th scope="col">When</th></tr></thead>
         <tbody>
           <tr><td>Apple</td><td>App distribution, payments, subscriptions and refunds</td><td>Always</td></tr>
-          <tr><td>RevenueCat, Inc.</td><td>Purchase validation and Pro status</td><td>When the app starts, shows
-            prices, checks Pro status, or you buy or restore</td></tr>
+          <tr><td>RevenueCat, Inc.</td><td>Purchase validation and Pro status</td><td>When the app starts,
+            shows prices, checks Pro status, or you buy or restore</td></tr>
           <tr><td>Google (Firebase: Google Analytics, Crashlytics)</td><td>Usage analytics and crash
-            reports</td><td>Only while Share Analytics &amp; Crash Reports is on</td></tr>
+            reports</td><td>Only while Share Analytics &amp; Crash Reports is on (an upload already under way when you turn
+            it off may still complete; see section 2)</td></tr>
           <tr><td>Google (Gmail)</td><td>Our support email inbox</td><td>Only if you email us</td></tr>
         </tbody>
       </table>
     </div>
-
-    <h2 id="transfers">10. International processing</h2>
     <p>
-      We are based in Türkiye and our service providers operate internationally, so information they process may be
-      transferred to and processed in the United States and other countries where they or their sub-processors
-      operate.
+      RevenueCat and Google (for Firebase) process this information on our behalf under their data processing terms,
+      which require them to protect it and use it only to provide their service to us, consistent with this policy.
+      Apple processes App Store purchases and refunds under its own privacy policy, and Gmail is provided under
+      Google’s privacy policy.
     </p>
 
-    <h2 id="retention">11. Keeping your information</h2>
+    <h2 id="legal-bases">10. Why we may use your information (legal bases)</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">Purpose</th><th scope="col">Legal basis</th></tr></thead>
+        <tbody>
+          <tr><td>Usage analytics and crash reports (Firebase)</td><td>Where the setting starts off (European Union,
+            European Economic Area, United Kingdom, Switzerland, Türkiye or an unknown region), your consent, which you
+            give by turning Share Analytics &amp; Crash Reports on (GDPR art. 6(1)(a); explicit consent under KVKK art.
+            5(1)). Elsewhere, our legitimate interest in keeping the app stable and improving it (GDPR art. 6(1)(f)),
+            and you can object at any time by turning the setting off.</td></tr>
+          <tr><td>Selling and validating purchases, restoring purchases (Apple, RevenueCat)</td><td>Performing the
+            contract you enter when you buy Milestay Pro (GDPR art. 6(1)(b); KVKK art. 5(2)(c)).</td></tr>
+          <tr><td>Answering your emails and requests</td><td>Our legitimate interest in answering you, or taking steps
+            you ask for under your purchase (GDPR art. 6(1)(b) and (f); KVKK art. 5(2)(c) and (f)), and meeting our
+            legal obligations when you exercise your rights (GDPR art. 6(1)(c); KVKK art. 5(2)(ç)).</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      Your habits, journal, goals, pledges and check-ins stay on your iPhone; we do not receive or process them.
+    </p>
+
+    <h2 id="transfers">11. International transfers</h2>
+    <p>
+      We are based in Türkiye and our service providers operate internationally, so information they process may
+      be transferred to and processed in the United States and other countries where they or their
+      sub-processors operate. These transfers rely on the safeguards the providers publish:
+    </p>
+    <ul>
+      <li><strong>Google (Firebase):</strong> Google states that it complies with the EU-U.S. Data Privacy Framework,
+        its UK Extension and the Swiss-U.S. Data Privacy Framework, and Google’s data processing terms, such as the
+        Firebase data processing terms, provide Standard Contractual Clauses for transfers not covered by them
+        (<a href="https://firebase.google.com/support/privacy">Firebase privacy and security</a>,
+        <a href="https://firebase.google.com/terms/data-processing-terms">Firebase data processing terms</a>).</li>
+      <li><strong>RevenueCat:</strong> RevenueCat’s data processing addendum incorporates the EU Standard Contractual
+        Clauses, with the UK addendum and the Swiss amendments
+        (<a href="https://www.revenuecat.com/dpa/">RevenueCat DPA</a>).</li>
+      <li><strong>Google (Gmail):</strong> support emails are handled under Google’s privacy policy; Google LLC states
+        that it participates in the EU-U.S. Data Privacy Framework.</li>
+      <li><strong>Apple:</strong> Apple handles App Store purchases under its own privacy policy, which describes the
+        safeguards it uses for international transfers
+        (<a href="https://www.apple.com/legal/privacy/">apple.com/legal/privacy</a>).</li>
+    </ul>
+    <p>
+      Firebase transfers happen only while Share Analytics &amp; Crash Reports is on, apart from an upload already
+      under way when you turn it off (section 2). You can ask us by email for more
+      information about these safeguards, or for a copy of the relevant terms where they are available.
+    </p>
+
+    <h2 id="retention">12. Keeping your information</h2>
     <ul>
       <li><strong>On your iPhone:</strong> kept until you delete it in the app, use Delete all data (which keeps the
         few settings listed in section 6) or delete the app.</li>
       <li><strong>Analytics and crash reports:</strong> user-level and event-level data is kept for 2 months in
-        Google Analytics, crash reports for 90 days in Crashlytics. Turning Share Analytics &amp; Crash Reports off
-        stops further collection.</li>
-      <li><strong>Purchase records:</strong> kept by RevenueCat on our behalf while needed to provide your purchase.
-        Apple keeps its own purchase records under Apple’s policies.</li>
+        Google Analytics; Crashlytics starts removing crash reports and their identifiers after 90 days. Turning
+        Share Analytics &amp; Crash Reports off stops further collection, as described in section 2, but does not
+        delete data already sent: Google Analytics keeps it for 2 months, and Crashlytics starts removing it after 90
+        days.</li>
+      <li><strong>Purchase records:</strong> kept by RevenueCat on our behalf for as long as we use RevenueCat
+        to provide Milestay, so that your Pro status, renewals, refunds and restores work. You can ask us to
+        delete them earlier. Apple keeps its own purchase records under Apple’s policies.</li>
       <li><strong>Support emails:</strong> kept only as long as needed to answer you and handle follow-up questions,
         and deleted sooner if you ask.</li>
     </ul>
 
-    <h2 id="support-email">12. Emails you send us</h2>
+    <h2 id="support-email">13. Emails you send us</h2>
     <p>
       If you email us, we receive your email address, your message and anything you choose to include, such as your
       iPhone model, iOS and Milestay versions or an App Store order ID. We use them only to answer you and fix
-      problems. Our inbox is provided by Google (Gmail). You don’t need to send your habit data or notes, and we ask
-      you not to.
+      problems, and to handle your request. Our inbox is provided by Google (Gmail). You don’t need to send your habit
+      data or notes, and we ask you not to.
     </p>
 
-    <h2 id="rights">13. Your rights</h2>
+    <h2 id="rights">14. Your rights</h2>
     <p>
-      Depending on where you live, you may have the right to access, correct or delete your personal information, to
-      object to or restrict its processing, to withdraw consent, and to complain to your local data protection authority. You can
-      withdraw consent to analytics and crash reports at any time with the Share Analytics &amp; Crash Reports
+      Depending on where you live, you have rights over your personal information. Under the GDPR and UK GDPR these
+      include the right to access it, to correct it, to have it deleted, to restrict or object to its processing, to
+      receive information you gave us in a portable format (data portability), to withdraw consent at any time
+      without affecting earlier processing, and to complain to your local data protection authority.
+    </p>
+    <p>
+      Under Türkiye’s Personal Data Protection Law (KVKK) article 11 you may ask us whether your personal data is
+      processed and for information about it; learn the purpose of processing and whether it is used for that
+      purpose; know the third parties in Türkiye or abroad to whom it is transferred; ask for it to be corrected if
+      incomplete or inaccurate, or deleted or destroyed under article 7, and for those third parties to be told; object
+      to a result against you that arises solely from automated analysis; and claim compensation for damage caused by
+      unlawful processing. You can also complain to the Personal Data Protection Board (Kişisel Verileri Koruma
+      Kurulu).
+    </p>
+    <p>
+      You can withdraw consent to analytics and crash reports at any time with the Share Analytics &amp; Crash Reports
       setting. Your habit data is under your control on your iPhone: you can export, edit or delete it at any time
-      in the app.
-    </p>
-    <p>
-      For anything else, email <a href="mailto:barankaraoguz.business@gmail.com">barankaraoguz.business@gmail.com</a>.
-      Because Milestay has no accounts, please include your App Store order ID for purchase requests. We may be
-      unable to find analytics data or crash reports, as they are not linked to your identity.
+      in the app. For any other request, including deletion, email
+      <a href="mailto:barankaraoguz.business@gmail.com">barankaraoguz.business@gmail.com</a> from any address. We
+      answer within 30 days. Because Milestay has no accounts, please include your App Store order ID (from your
+      Apple receipt email or <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>) for
+      purchase requests; we use it only to look up your records at RevenueCat and, if we find them, ask RevenueCat to delete
+      them.
+      Deleting those records does not cancel a subscription, which you manage in your Apple Account, and restoring
+      purchases later may create or relink purchase records at RevenueCat. Analytics data and crash reports are not linked to your identity, so we usually
+      cannot find or delete them on request; they expire as described in section 12. Emails
+      you sent us are deleted on request.
     </p>
 
-    <h2 id="health">14. Not medical advice</h2>
+    <h2 id="health">15. Not medical advice</h2>
     <p>
       Milestay is a self-tracking tool, not a medical service. It does not give medical advice, and the information
       you enter is not used to diagnose or treat anything.
     </p>
 
-    <h2 id="children">15. Children</h2>
+    <h2 id="children">16. Children</h2>
     <p>
       Milestay is made for adults who want to stop smoking, vaping or drinking. It is not intended for children under
       13, or under the minimum age required in your country, and we do not knowingly collect personal information
       from them. If you believe a child has provided personal information, contact us and we will address it.
     </p>
 
-    <h2 id="security">16. Security</h2>
+    <h2 id="security">17. Security</h2>
     <p>
       Your data stays on your device, protected by iOS. You can add app lock for extra privacy on a shared device.
       Our service providers transmit data over encrypted connections. No method of storage or transmission is
       completely secure.
     </p>
 
-    <h2 id="changes">17. Changes to this policy</h2>
+    <h2 id="changes">18. Changes to this policy</h2>
     <p>
       If we change this policy, we will update the “Last updated” date above and, for significant changes, give
       notice in the app or on this page before they take effect.
     </p>
 
-    <h2 id="contact">18. Contact</h2>
+    <h2 id="contact">19. Contact</h2>
     <p>
-      Baran Karaoğuz (Orvynel Labs), Türkiye<br>
+      Data controller: Baran Karaoğuz (Orvynel Labs), Türkiye<br>
       <a href="mailto:barankaraoguz.business@gmail.com">barankaraoguz.business@gmail.com</a>
     </p>
   </main>

@@ -233,3 +233,41 @@ body.theme-milestay {
   margin: 1rem 0 1.5rem;
   font-size: 0.97rem;
 }
+
+/* Dusklet palette (amber lantern on a dusk-violet ground, from the app's tokens), light and dark. */
+body.theme-dusklet {
+  --bg: #FBF5EA;
+  --surface: #FFFFFF;
+  --border: #E7DDCB;
+  --text: #231E38;
+  --text-secondary: #5C5571;
+  --accent: #9A4E0C;
+  --link: #9A4E0C;
+  --sky: #F2E8D7;
+}
+
+@media (prefers-color-scheme: dark) {
+  body.theme-dusklet {
+    --bg: #1C1A30;
+    --surface: #28254A;
+    --border: #3A3560;
+    --text: #F7F0E3;
+    --text-secondary: #BDB5D3;
+    --accent: #F4A949;
+    --link: #F4A949;
+    --sky: #221F3D;
+  }
+}
+
+/* A small crescent mark drawn in CSS (no image request). */
+.crescent {
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: inset -0.55rem -0.15rem 0 0 var(--sky);
+  flex: none;
+}
+
+/* Link to the same page in the other language. */
+.lang-switch { font-size: 0.95rem; margin: 0 0 1rem; }

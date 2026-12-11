@@ -204,8 +204,9 @@
       people who go on to use and buy the app. RevenueCat provides this through its Apple Ads integration.
     </p>
     <ul>
-      <li><strong>When it is turned on:</strong> when the app starts, or when you turn
-        <strong>Share Analytics &amp; Crash Reports</strong> on, and only if your device region at that app start
+      <li><strong>When it is turned on:</strong> when the app starts with <strong>Share Analytics &amp; Crash
+        Reports</strong> on, or when you turn that setting on while the app is open, and only if your device region
+        at that app start
         is outside the European Union, the European Economic Area, the United Kingdom, Switzerland and Türkiye. In
         those regions attribution stays off even if you turn Share Analytics &amp; Crash Reports on.</li>
       <li><strong>What happens:</strong> the RevenueCat SDK asks Apple’s AdServices framework for an attribution
@@ -308,8 +309,8 @@
           <tr><td>Apple</td><td>App distribution, payments, subscriptions and refunds; Apple Ads attribution</td><td>Always;
             attribution only as described in section 3</td></tr>
           <tr><td>RevenueCat, Inc.</td><td>Purchase validation and Pro status; Apple Ads attribution integration</td><td>When the app starts,
-            shows prices, checks Pro status, or you buy or restore; once after install for Apple Ads attribution,
-            only as described in section 3</td></tr>
+            shows prices, checks Pro status, or you buy or restore; Apple Ads attribution: one successful submission per
+            installation, with retries, only as described in section 3</td></tr>
           <tr><td>Google (Firebase: Google Analytics, Crashlytics)</td><td>Usage analytics and crash
             reports</td><td>Only while Share Analytics &amp; Crash Reports is on (an upload already under way when you turn
             it off may still complete; see section 2)</td></tr>
@@ -337,9 +338,9 @@
           <tr><td>Apple Ads attribution (Apple, RevenueCat)</td><td>Where data protection law requires a legal
             basis, our legitimate interest in measuring whether our own ads work (GDPR art. 6(1)(f)), weighed against
             the limited, pseudonymous data involved. The app turns attribution off for device regions in the European
-            Union, the European Economic Area, the United Kingdom, Switzerland and Türkiye. You can stop collection
-            before it happens by turning Share Analytics &amp; Crash Reports off, object to further use of attribution
-            already received, and ask us to erase it (section 14).</td></tr>
+            Union, the European Economic Area, the United Kingdom, Switzerland and Türkiye. Keeping Share Analytics
+            &amp; Crash Reports off prevents collection; turning it off takes full effect from the next app launch
+            (section 3). You can object to further use of attribution already received and ask us to erase it (section 14).</td></tr>
           <tr><td>Selling and validating purchases, restoring purchases (Apple, RevenueCat)</td><td>Performing the
             contract you enter when you buy Milestay Pro (GDPR art. 6(1)(b); KVKK art. 5(2)(c)).</td></tr>
           <tr><td>Answering your emails and requests</td><td>Our legitimate interest in answering you, or taking steps
@@ -392,7 +393,8 @@
         to provide Milestay, so that your Pro status, renewals, refunds and restores work. You can ask us to
         delete them earlier. Apple keeps its own purchase records under Apple’s policies. Apple Ads attribution
         is kept on the same customer record, also for people who never buy, for as long as we use RevenueCat; you can
-        ask us to delete the attribution on its own without affecting your purchases.</li>
+        ask us to delete it. RevenueCat deletes a customer record as a whole, so this also removes that
+        installation’s purchase records at RevenueCat; your purchases stay with Apple and can be restored.</li>
       <li><strong>Support emails:</strong> kept only as long as needed to answer you and handle follow-up questions,
         and deleted sooner if you ask.</li>
     </ul>

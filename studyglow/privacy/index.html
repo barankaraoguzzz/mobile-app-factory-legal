@@ -43,9 +43,9 @@
       <li>Subscriptions are sold by Apple and checked with RevenueCat using a randomly generated ID. We never receive
         your payment details.</li>
       <li>StudyGlow does not track you across other companies’ apps or websites, does not use your device’s
-        advertising identifier (IDFA), shows no ads and does not sell your personal information. If you share
-        analytics and live outside the regions above, Apple tells us whether an Apple Ads search ad led to your
-        download (section 3).</li>
+        advertising identifier (IDFA), shows no ads and does not sell your personal information. If Share Analytics &amp; Crash
+        Reports is on and your device region at app start is outside the regions above, Apple and RevenueCat tell us
+        whether an Apple Ads search ad led to your download (section 3).</li>
     </ul>
 
     <h2 id="on-device">1. Information stored on your iPhone</h2>
@@ -73,8 +73,8 @@
     <p>
       We use Google Analytics for Firebase and Firebase Crashlytics, services of Google, to learn which features are
       used, where the app can improve and why it crashes. Both are used only while <strong>Share Analytics &amp;
-      Crash Reports</strong> is on. StudyGlow does not include any advertising or attribution SDK; Apple Ads
-      attribution goes through RevenueCat and Apple (section 3).
+      Crash Reports</strong> is on. StudyGlow includes no advertising SDK; Apple Ads attribution is provided by
+      RevenueCat and Apple, as described in section 3.
     </p>
     <h3 id="choice">Your choice</h3>
     <ul>
@@ -202,27 +202,35 @@
 
     <h3 id="ad-attribution">Apple Ads attribution</h3>
     <p>
-      We advertise StudyGlow with Apple Ads, Apple’s search ads on the App Store, and want to know whether those ads
-      bring people who find the app useful. While <strong>Share Analytics &amp; Crash Reports</strong> is on, and only
-      if your device region is outside the European Union, the European Economic Area, the United Kingdom,
-      Switzerland and Türkiye, the RevenueCat SDK asks Apple’s AdServices framework for an attribution token once
-      after you install the app and sends it to RevenueCat. RevenueCat exchanges the token with Apple, which says
-      whether the download followed a tap on an Apple Ads ad and, if so, the campaign, ad group, keyword, country and
-      date. RevenueCat stores this with the random app user ID described above, so we can see which ads lead to
-      purchases. It does not use your advertising identifier (IDFA), contains nothing about you beyond the ad you
-      tapped, and Apple does not treat it as tracking, so no tracking permission is asked. If the setting is off, or
-      your region is one of those listed when the app starts, no token is sent. If the first attempt fails, the SDK
-      tries again while the app stays open, so if you turn the setting off soon after turning it on, the token may
-      still be sent until you next close the app. Because the token is sent only once, turning the setting off later
-      does not remove information already sent; you can ask us to delete it (section 13).
+      We advertise StudyGlow with Apple Ads, Apple’s search ads on the App Store, and want to know which ads bring
+      people who go on to use and buy the app. RevenueCat provides this through its Apple Ads integration.
     </p>
+    <ul>
+      <li><strong>When it is turned on:</strong> when the app starts, or when you turn
+        <strong>Share Analytics &amp; Crash Reports</strong> on, and only if your device region at that app start
+        is outside the European Union, the European Economic Area, the United Kingdom, Switzerland and Türkiye. In
+        those regions attribution stays off even if you turn Share Analytics &amp; Crash Reports on.</li>
+      <li><strong>What happens:</strong> the RevenueCat SDK asks Apple’s AdServices framework for an attribution
+        token and sends it to RevenueCat, which exchanges it with Apple. Apple says whether the download (or
+        redownload) followed an Apple Ads ad and, if so, details such as the campaign, ad group, keyword, country or
+        region and dates, depending on what Apple provides. RevenueCat stores this on the customer record for the
+        random app user ID described above, whether or not you buy anything, so we can see which ads lead to
+        purchases.</li>
+      <li><strong>How often:</strong> the token is submitted successfully once per installation. If an attempt fails,
+        the SDK tries again while the app stays open, so if you turn the setting off soon after turning it on, the
+        token may still be sent until you next close the app. After a relaunch with the setting off, it is not
+        sent.</li>
+      <li><strong>What it is not:</strong> this flow does not use your advertising identifier (IDFA), and we do not
+        combine it with data from other companies’ apps or websites or share it with data brokers, so it is not
+        tracking under Apple’s App Tracking Transparency and no tracking permission is asked.</li>
+    </ul>
 
     <h2 id="tracking">4. Tracking and advertising</h2>
     <p>
       StudyGlow does not track you as defined by Apple’s App Tracking Transparency, does not access your
       advertising identifier and therefore does not ask for tracking permission. It contains no advertising and no
-      advertising or attribution SDKs. Apple Ads attribution (section 3) uses Apple’s AdServices framework, which
-      Apple does not count as tracking. If we add any feature that tracks, we will update this policy first, ask for
+      advertising SDKs. Apple Ads attribution (section 3) uses Apple’s AdServices framework without your
+      advertising identifier and is not combined with other companies’ data, so it is not tracking. If we add any feature that tracks, we will update this policy first, ask for
       your permission through Apple’s tracking prompt where required, and the app will keep working if you decline.
     </p>
 
@@ -266,8 +274,9 @@
       <table>
         <thead><tr><th scope="col">Provider</th><th scope="col">Purpose</th><th scope="col">When</th></tr></thead>
         <tbody>
-          <tr><td>Apple</td><td>App distribution, payments, subscriptions and refunds</td><td>Always</td></tr>
-          <tr><td>RevenueCat, Inc.</td><td>Purchase validation and subscription status</td><td>When the app starts,
+          <tr><td>Apple</td><td>App distribution, payments, subscriptions and refunds; Apple Ads attribution</td><td>Always;
+            attribution only as described in section 3</td></tr>
+          <tr><td>RevenueCat, Inc.</td><td>Purchase validation and subscription status; Apple Ads attribution integration</td><td>When the app starts,
             shows prices, checks Premium status, or you buy or restore; once after install for Apple Ads attribution,
             only as described in section 3</td></tr>
           <tr><td>Google (Firebase: Google Analytics, Crashlytics)</td><td>Usage analytics and crash
@@ -294,10 +303,12 @@
             give by turning Share Analytics &amp; Crash Reports on (GDPR art. 6(1)(a); explicit consent under KVKK art.
             5(1)). Elsewhere, our legitimate interest in keeping the app stable and improving it (GDPR art. 6(1)(f)),
             and you can object at any time by turning the setting off.</td></tr>
-          <tr><td>Apple Ads attribution (Apple, RevenueCat)</td><td>Our legitimate interest in knowing whether our
-            ads work (GDPR art. 6(1)(f)); only outside the regions where the setting starts off, and you can object by
-            turning Share Analytics &amp; Crash Reports off before the token is sent, or by asking us to delete
-            it.</td></tr>
+          <tr><td>Apple Ads attribution (Apple, RevenueCat)</td><td>Where data protection law requires a legal
+            basis, our legitimate interest in measuring whether our own ads work (GDPR art. 6(1)(f)), weighed against
+            the limited, pseudonymous data involved. The app turns attribution off for device regions in the European
+            Union, the European Economic Area, the United Kingdom, Switzerland and Türkiye. You can stop collection
+            before it happens by turning Share Analytics &amp; Crash Reports off, object to further use of attribution
+            already received, and ask us to erase it (section 13).</td></tr>
           <tr><td>Selling and validating subscriptions, restoring purchases (Apple, RevenueCat)</td><td>Performing the
             contract you enter when you subscribe (GDPR art. 6(1)(b); KVKK art. 5(2)(c)).</td></tr>
           <tr><td>Answering your emails and requests</td><td>Our legitimate interest in answering you, or taking steps
@@ -350,7 +361,8 @@
       <li><strong>Subscription records:</strong> kept by RevenueCat on our behalf for as long as we use RevenueCat
         to provide StudyGlow, so that your Premium status, renewals, refunds and restores work. You can ask us to
         delete them earlier. Apple keeps its own purchase records under Apple’s policies. Apple Ads attribution
-        is kept with these records.</li>
+        is kept on the same customer record, also for people who never buy, for as long as we use RevenueCat; you can
+        ask us to delete the attribution on its own without affecting your purchases.</li>
       <li><strong>Support emails:</strong> kept only as long as needed to answer you and handle follow-up questions,
         and deleted sooner if you ask.</li>
     </ul>

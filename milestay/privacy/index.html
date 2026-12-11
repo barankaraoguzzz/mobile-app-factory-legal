@@ -208,8 +208,10 @@
       date. RevenueCat stores this with the random app user ID described above, so we can see which ads lead to
       purchases. It does not use your advertising identifier (IDFA), contains nothing about you beyond the ad you
       tapped, and Apple does not treat it as tracking, so no tracking permission is asked. If the setting is off, or
-      your region is one of those listed, no token is sent. Because the token is sent only once, turning the setting
-      off later does not remove information already sent; you can ask us to delete it (section 14).
+      your region is one of those listed when the app starts, no token is sent. If the first attempt fails, the SDK
+      tries again while the app stays open, so if you turn the setting off soon after turning it on, the token may
+      still be sent until you next close the app. Because the token is sent only once, turning the setting off later
+      does not remove information already sent; you can ask us to delete it (section 14).
     </p>
 
     <h2 id="tracking">4. Tracking and advertising</h2>

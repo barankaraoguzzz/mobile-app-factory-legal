@@ -269,5 +269,39 @@ body.theme-dusklet {
   flex: none;
 }
 
+/* Saylock palette (dusk iris on warm paper, from the app's tokens), light and dark. */
+body.theme-saylock {
+  --bg: #F7F6F2;
+  --surface: #FFFFFF;
+  --border: #DEDBD3;
+  --text: #17171C;
+  --text-secondary: #5A5A64;
+  --accent: #4A44D8;
+  --link: #4A44D8;
+  --sky: #ECEBFC;
+}
+
+@media (prefers-color-scheme: dark) {
+  body.theme-saylock {
+    --bg: #101014;
+    --surface: #1A1A20;
+    --border: #33333C;
+    --text: #F4F3F0;
+    --text-secondary: #B4B4BE;
+    --accent: #A8A3FF;
+    --link: #A8A3FF;
+    --sky: #25234A;
+  }
+}
+
+/* A small speech bubble mark drawn in CSS (no image request). */
+.bubble {
+  width: 1.5rem;
+  height: 1.25rem;
+  border-radius: 0.6rem 0.6rem 0.6rem 0.1rem;
+  background: var(--accent);
+  flex: none;
+}
+
 /* Link to the same page in the other language. */
 .lang-switch { font-size: 0.95rem; margin: 0 0 1rem; }
